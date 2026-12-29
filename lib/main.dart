@@ -1,118 +1,77 @@
 import 'package:flutter/material.dart';
+import 'pages/responsive_shell.dart';
+import 'stages/stage_01_responsive_problem.dart';
+import 'stages/stage_02_media_query.dart';
+import 'stages/stage_03_layout_builder.dart';
+import 'stages/stage_04_expanded_flexible_wrap.dart';
+import 'stages/stage_05_gridview_responsive.dart';
+import 'stages/stage_06_scrollable_keyboard.dart';
+import 'stages/stage_07_navigation_basic.dart';
+import 'stages/stage_08_passing_data.dart';
+import 'stages/stage_09_returning_data.dart';
+import 'stages/stage_10_navigation_bar.dart';
+import 'stages/stage_11_adaptive_navigation.dart';
+import 'stages/stage_12_interaction.dart';
+import 'stages/stage_13_form_validation.dart';
+import 'stages/stage_14_snackbar_dialog_loading.dart';
+import 'stages/stage_16_debugging_challenges.dart';
 
-const String studentName = 'Liam Arta Febrio'; 
-const String studentId = '2415051087'; 
-
-void main() => runApp(const DebuggingApp());
-
-class DebuggingApp extends StatelessWidget {
-  const DebuggingApp({super.key});
-  
-  @override
-  Widget build(BuildContext context) {
-    return const MaterialApp(
-      home: DebuggingScreen(),
-    );
-  }
+void main() {
+  runApp(const CourseExplorerApp());
 }
 
-class DebuggingScreen extends StatefulWidget {
-  const DebuggingScreen({super.key});
-  
-  @override
-  State<DebuggingScreen> createState() => _DebuggingScreenState();
-}
+class CourseExplorerApp extends StatelessWidget {
+  final String? stageOverride;
+  const CourseExplorerApp({super.key, this.stageOverride});
 
-class _DebuggingScreenState extends State<DebuggingScreen> {
-  // Variabel penahan untuk Kasus D
-  bool _isNavigating = false;
-
-  // Penyelesaian Kasus D: Mencegah navigasi ganda
-  void _pindahHalamanAman() async {
-    if (_isNavigating) return; 
-    
-    setState(() => _isNavigating = true); 
-    
-    await Navigator.push(
-      context,
-      MaterialPageRoute(builder: (_) => const DummyScreen()),
-    );
-    
-    if (mounted) setState(() => _isNavigating = false); 
+  Widget _resolveHome() {
+    final stage = stageOverride ?? Uri.base.queryParameters['stage'];
+    switch (stage) {
+      case 'tahap_01':
+        return const Stage01ResponsiveProblemPage();
+      case 'tahap_02':
+        return const Stage02MediaQueryPage();
+      case 'tahap_03':
+        return const Stage03LayoutBuilderPage();
+      case 'tahap_04':
+        return const Stage04ExpandedFlexibleWrapPage();
+      case 'tahap_05':
+        return const Stage05GridViewResponsivePage();
+      case 'tahap_06':
+        return const Stage06ScrollableKeyboardPage();
+      case 'tahap_07':
+        return const Stage07NavigationBasicPage();
+      case 'tahap_08':
+        return const Stage08PassingDataPage();
+      case 'tahap_09':
+        return const Stage09ReturningDataPage();
+      case 'tahap_10':
+        return const Stage10NavigationBarPage();
+      case 'tahap_11':
+        return const Stage11AdaptiveNavigationPage();
+      case 'tahap_12':
+        return const Stage12InteractionPage();
+      case 'tahap_13':
+        return const Stage13FormValidationPage();
+      case 'tahap_14':
+        return const Stage14SnackbarDialogLoadingPage();
+      case 'tahap_16':
+        return const Stage16DebuggingChallengesPage();
+      default:
+        return const ResponsiveShell();
+    }
   }
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(title: const Text('Tahap 16: Debugging')),
-      body: Padding(
-        padding: const EdgeInsets.all(16.0),
-        child: Column(
-          children: [
-            const Text(
-              '$studentId - $studentName', 
-              style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18)
-            ),
-            const SizedBox(height: 20),
-            
-            // Penyelesaian Kasus A: Dibungkus Expanded
-            Row(
-              children: [
-                const Icon(Icons.info, color: Colors.blue, size: 30),
-                const SizedBox(width: 8),
-                Expanded(
-                  child: Text('Kasus A: $studentId - $studentName - teks ini sangat panjang sekali dan tadinya bikin error, tapi sekarang aman dan bisa turun baris.'),
-                ),
-              ],
-            ),
-            const SizedBox(height: 20),
-
-            // Penyelesaian Kasus B: ListView dibungkus Expanded
-            const Align(
-              alignment: Alignment.centerLeft, 
-              child: Text('Kasus B & C: Daftar Item', style: TextStyle(fontWeight: FontWeight.bold))
-            ),
-            Expanded(
-              child: ListView.builder(
-                itemCount: 10,
-                itemBuilder: (context, index) => ListTile(
-                  tileColor: index % 2 == 0 ? Colors.grey[200] : Colors.white,
-                  title: Text('Data Item ke-$index'),
-                ),
-              ),
-            ),
-            const SizedBox(height: 10),
-            
-            // Tombol untuk Kasus D
-            ElevatedButton(
-              onPressed: _pindahHalamanAman,
-              child: const Text('Kasus D: Klik Pindah Halaman'),
-            ),
-            const SizedBox(height: 10),
-
-            // Penyelesaian Kasus C: TextField di bawah
-            const TextField(
-              decoration: InputDecoration(
-                labelText: 'Kasus C: Ketik di sini',
-                border: OutlineInputBorder(),
-              ),
-            ),
-          ],
-        ),
+    return MaterialApp(
+      title: 'Course Explorer - 2415051087 Liam Arta Febrio',
+      debugShowCheckedModeBanner: false,
+      theme: ThemeData(
+        colorScheme: ColorScheme.fromSeed(seedColor: const Color(0xFF1565C0)),
+        useMaterial3: true,
       ),
-    );
-  }
-}
-
-// Halaman tujuan untuk Kasus D
-class DummyScreen extends StatelessWidget {
-  const DummyScreen({super.key});
-  
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(title: const Text('Halaman Detail')),
-      body: const Center(child: Text('Berhasil masuk tanpa numpuk halaman!')),
+      home: _resolveHome(),
     );
   }
 }

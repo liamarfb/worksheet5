@@ -1,17 +1,21 @@
-# worksheet5_test
+# Worksheet Pertemuan 5 — Responsive Layout, Navigation & User Interaction (Course Explorer)
 
-A new Flutter project.
+**Identitas Mahasiswa:**
+- **Nama:** Liam Arta Febrio
+- **NIM:** 2415051087
+- **Kelas:** 4 - PTI - IKI
+- **Repository:** https://github.com/liamarfb/worksheet5
 
-## Getting Started
+## Fitur Utama
+- **Responsive Layout (Tahap 1–6):** `MediaQuery`, `LayoutBuilder`, breakpoint `Compact (< 600)`, `Medium (600–839)`, `Expanded (>= 840)`, `Expanded`, `Flexible`, `Wrap`, `GridView`, dan `SingleChildScrollView`.
+- **Multi-Screen Navigation (Tahap 7–11):** `Navigator.push()`, `Navigator.pop(context, result)`, passing data melalui constructor, serta adaptive navigation `NavigationBar` ↔ `NavigationRail`.
+- **User Interaction & Feedback (Tahap 12–14):** `InkWell`, favorite toggle, long press, `Form` + `TextFormField` validation, `AlertDialog`, `CircularProgressIndicator`, dan `SnackBar`.
+- **Course Explorer Final (Tahap 15):** Integrasi lengkap responsif (Compact 1 kolom + `NavigationBar`, Expanded 3 kolom + `NavigationRail`).
+- **Debugging Challenges (Tahap 16):** Penyelesaian Kasus A–D (Row overflow, unbounded ListView, keyboard overflow, dan guard navigasi ganda).
 
-This project is a starting point for a Flutter application.
-
-A few resources to get you started if this is your first Flutter project:
-
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
-
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+## Cara Menjalankan
+```bash
+flutter pub get
+flutter test
+flutter run
+```
