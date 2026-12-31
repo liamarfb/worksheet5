@@ -1,21 +1,19 @@
-# Worksheet Pertemuan 5 — Responsive Layout, Navigation & User Interaction (Course Explorer)
+# Worksheet Pertemuan 6 — State Management & Mobile Application Architecture (Course Explorer v2)
 
 **Identitas Mahasiswa:**
 - **Nama:** Liam Arta Febrio
 - **NIM:** 2415051087
 - **Kelas:** 4 - PTI - IKI
+- **Mata Kuliah:** Pemrograman Mobile
 - **Repository:** https://github.com/liamarfb/worksheet5
 
-## Fitur Utama
-- **Responsive Layout (Tahap 1–6):** `MediaQuery`, `LayoutBuilder`, breakpoint `Compact (< 600)`, `Medium (600–839)`, `Expanded (>= 840)`, `Expanded`, `Flexible`, `Wrap`, `GridView`, dan `SingleChildScrollView`.
-- **Multi-Screen Navigation (Tahap 7–11):** `Navigator.push()`, `Navigator.pop(context, result)`, passing data melalui constructor, serta adaptive navigation `NavigationBar` ↔ `NavigationRail`.
-- **User Interaction & Feedback (Tahap 12–14):** `InkWell`, favorite toggle, long press, `Form` + `TextFormField` validation, `AlertDialog`, `CircularProgressIndicator`, dan `SnackBar`.
-- **Course Explorer Final (Tahap 15):** Integrasi lengkap responsif (Compact 1 kolom + `NavigationBar`, Expanded 3 kolom + `NavigationRail`).
-- **Debugging Challenges (Tahap 16):** Penyelesaian Kasus A–D (Row overflow, unbounded ListView, keyboard overflow, dan guard navigasi ganda).
+## Arsitektur & Tanggung Jawab Folder (Audit Tahap 16)
+Arah dependency: `screens/widgets` → `providers` → `repositories` → `services` → `models` + `assets/data/student_data.json`.
 
-## Cara Menjalankan
-```bash
-flutter pub get
-flutter test
-flutter run
-```
+- `lib/models/` — Representasi entitas data terstruktur (`Course` & `Course.fromJson`), bebas ketergantungan UI.
+- `lib/services/` — Akses sumber data teknis (`CourseService` membaca `rootBundle.loadString` & `jsonDecode`), bebas widget UI.
+- `lib/repositories/` — Abstraksi lapisan data (`CourseRepository`) sehingga `Provider` tidak bergantung langsung pada JSON asset atau API tertentu.
+- `lib/providers/` — State holder berbasis `ChangeNotifier` (`CourseProvider`) yang mengelola `courses`, `favorites`, `isLoading`, `error`, dan `notifyListeners()` tanpa menyimpan `BuildContext`.
+- `lib/screens/` — Halaman utama UI (`ResponsiveShell`, `HomePage`, `CoursesPage`, `FavoritesPage`, `CourseDetailPage`) yang hanya membaca/memicu state via `Provider`.
+- `lib/widgets/` — Komponen UI reusable (`CourseCard`, `StudentHeaderBanner`).
+- `lib/ws6_stages/` — Eksperimen bertahap Tahap 1–15 (local/shared state, prop drilling, lifting state, `ValueNotifier`, `ChangeNotifier`, `watch/read/Consumer`, async state, debugging state).

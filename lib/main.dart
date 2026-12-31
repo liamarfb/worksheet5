@@ -1,77 +1,79 @@
 import 'package:flutter/material.dart';
-import 'pages/responsive_shell.dart';
-import 'stages/stage_01_responsive_problem.dart';
-import 'stages/stage_02_media_query.dart';
-import 'stages/stage_03_layout_builder.dart';
-import 'stages/stage_04_expanded_flexible_wrap.dart';
-import 'stages/stage_05_gridview_responsive.dart';
-import 'stages/stage_06_scrollable_keyboard.dart';
-import 'stages/stage_07_navigation_basic.dart';
-import 'stages/stage_08_passing_data.dart';
-import 'stages/stage_09_returning_data.dart';
-import 'stages/stage_10_navigation_bar.dart';
-import 'stages/stage_11_adaptive_navigation.dart';
-import 'stages/stage_12_interaction.dart';
-import 'stages/stage_13_form_validation.dart';
-import 'stages/stage_14_snackbar_dialog_loading.dart';
-import 'stages/stage_16_debugging_challenges.dart';
+import 'package:provider/provider.dart';
+import 'repositories/course_repository.dart';
+import 'providers/course_provider.dart';
+import 'screens/favorites_page.dart';
+import 'screens/responsive_shell.dart';
+import 'services/course_service.dart';
+import 'ws6_stages/ws6_stage_01_local_shared.dart';
+import 'ws6_stages/ws6_stage_02_setstate_problem.dart';
+import 'ws6_stages/ws6_stage_03_lifting_state.dart';
+import 'ws6_stages/ws6_stage_04_value_notifier.dart';
+import 'ws6_stages/ws6_stage_05_change_notifier.dart';
+import 'ws6_stages/ws6_stage_06_provider_setup.dart';
+import 'ws6_stages/ws6_stage_07_watch_read_consumer.dart';
+import 'ws6_stages/ws6_stage_11_async_state.dart';
+import 'ws6_stages/ws6_stage_15_debugging_state.dart';
 
 void main() {
-  runApp(const CourseExplorerApp());
+  runApp(const CourseExplorerV2App());
 }
 
-class CourseExplorerApp extends StatelessWidget {
+class CourseExplorerV2App extends StatelessWidget {
   final String? stageOverride;
-  const CourseExplorerApp({super.key, this.stageOverride});
+  const CourseExplorerV2App({super.key, this.stageOverride});
 
   Widget _resolveHome() {
     final stage = stageOverride ?? Uri.base.queryParameters['stage'];
     switch (stage) {
-      case 'tahap_01':
-        return const Stage01ResponsiveProblemPage();
-      case 'tahap_02':
-        return const Stage02MediaQueryPage();
-      case 'tahap_03':
-        return const Stage03LayoutBuilderPage();
-      case 'tahap_04':
-        return const Stage04ExpandedFlexibleWrapPage();
-      case 'tahap_05':
-        return const Stage05GridViewResponsivePage();
-      case 'tahap_06':
-        return const Stage06ScrollableKeyboardPage();
-      case 'tahap_07':
-        return const Stage07NavigationBasicPage();
-      case 'tahap_08':
-        return const Stage08PassingDataPage();
-      case 'tahap_09':
-        return const Stage09ReturningDataPage();
-      case 'tahap_10':
-        return const Stage10NavigationBarPage();
-      case 'tahap_11':
-        return const Stage11AdaptiveNavigationPage();
-      case 'tahap_12':
-        return const Stage12InteractionPage();
-      case 'tahap_13':
-        return const Stage13FormValidationPage();
-      case 'tahap_14':
-        return const Stage14SnackbarDialogLoadingPage();
-      case 'tahap_16':
-        return const Stage16DebuggingChallengesPage();
+      case 'ws6_01':
+        return const Ws6Stage01LocalSharedPage();
+      case 'ws6_02':
+        return const Ws6Stage02SetStateProblemPage();
+      case 'ws6_03':
+        return const Ws6Stage03LiftingStatePage();
+      case 'ws6_04':
+        return const Ws6Stage04ValueNotifierPage();
+      case 'ws6_05':
+        return const Ws6Stage05ChangeNotifierPage();
+      case 'ws6_06':
+        return const Ws6Stage06ProviderSetupPage();
+      case 'ws6_07':
+        return const Ws6Stage07WatchReadConsumerPage();
+      case 'ws6_11':
+        return const Ws6Stage11AsyncStatePage();
+      case 'ws6_13':
+        return const ResponsiveShell(initialIndex: 2);
+      case 'ws6_15':
+        return const Ws6Stage15DebuggingStatePage();
+      case 'ws6_courses':
+        return const ResponsiveShell(initialIndex: 1);
+      case 'ws6_favorites_only':
+        return Scaffold(
+          appBar: AppBar(title: const Text('Favorites')),
+          body: const FavoritesPage(),
+        );
       default:
-        return const ResponsiveShell();
+        return const ResponsiveShell(initialIndex: 0);
     }
   }
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      title: 'Course Explorer - 2415051087 Liam Arta Febrio',
-      debugShowCheckedModeBanner: false,
-      theme: ThemeData(
-        colorScheme: ColorScheme.fromSeed(seedColor: const Color(0xFF1565C0)),
-        useMaterial3: true,
+    final service = const CourseService();
+    final repository = CourseRepository(service);
+
+    return ChangeNotifierProvider(
+      create: (_) => CourseProvider(repository)..loadCourses(),
+      child: MaterialApp(
+        title: 'Course Explorer v2 - 2415051087 Liam Arta Febrio',
+        debugShowCheckedModeBanner: false,
+        theme: ThemeData(
+          colorScheme: ColorScheme.fromSeed(seedColor: const Color(0xFF1565C0)),
+          useMaterial3: true,
+        ),
+        home: _resolveHome(),
       ),
-      home: _resolveHome(),
     );
   }
 }
