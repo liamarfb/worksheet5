@@ -1,26 +1,28 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+import '../models/course.dart';
+import '../providers/course_provider.dart';
 
 class CourseCard extends StatelessWidget {
-  final Map<String, dynamic> course;
-  final bool isFavorite;
+  final Course course;
   final VoidCallback? onTap;
-  final VoidCallback? onToggleFavorite;
   final VoidCallback? onLongPress;
 
   const CourseCard({
     super.key,
     required this.course,
-    this.isFavorite = false,
     this.onTap,
-    this.onToggleFavorite,
     this.onLongPress,
   });
 
   @override
   Widget build(BuildContext context) {
-    final isActive = course['status'] == 'Active';
-    final statusColor = isActive ? const Color(0xFF0F766E) : const Color(0xFF1D4ED8);
-    final statusBg = isActive ? const Color(0xFFCCFBF1) : const Color(0xFFDBEAFE);
+    final statusLower = course.status.toLowerCase();
+    final isDoneOrActive = statusLower == 'done' || statusLower == 'active';
+    final statusColor = isDoneOrActive ? const Color(0xFF0F766E) : const Color(0xFF1D4ED8);
+    final statusBg = isDoneOrActive ? const Color(0xFFCCFBF1) : const Color(0xFFDBEAFE);
+    final statusLabel =
+        course.status.isEmpty ? '' : course.status[0].toUpperCase() + course.status.substring(1);
 
     return Card(
       elevation: 1.5,
@@ -43,7 +45,7 @@ class CourseCard extends StatelessWidget {
                 children: [
                   Expanded(
                     child: Text(
-                      course['title'] as String,
+                      course.title,
                       style: const TextStyle(
                         fontWeight: FontWeight.bold,
                         fontSize: 15.5,
@@ -52,24 +54,29 @@ class CourseCard extends StatelessWidget {
                       overflow: TextOverflow.ellipsis,
                     ),
                   ),
-                  if (onToggleFavorite != null)
-                    IconButton(
-                      visualDensity: VisualDensity.compact,
-                      tooltip: isFavorite ? 'Hapus Favorite' : 'Tambah Favorite',
-                      icon: Icon(
-                        isFavorite ? Icons.favorite : Icons.favorite_border,
-                        color: isFavorite ? Colors.redAccent : Colors.blueGrey,
-                        size: 20,
-                      ),
-                      onPressed: onToggleFavorite,
-                    ),
+                  Consumer<CourseProvider>(
+                    builder: (context, provider, _) {
+                      final isFav = provider.isFavorite(course.code);
+                      return IconButton(
+                        visualDensity: VisualDensity.compact,
+                        tooltip: isFav ? 'Hapus Favorite' : 'Tambah Favorite',
+                        icon: Icon(
+                          isFav ? Icons.favorite : Icons.favorite_border,
+                          color: isFav ? Colors.redAccent : Colors.blueGrey,
+                          size: 20,
+                        ),
+                        onPressed: () =>
+                            context.read<CourseProvider>().toggleFavorite(course.code),
+                      );
+                    },
+                  ),
                 ],
               ),
               const SizedBox(height: 6),
               Row(
                 children: [
                   Text(
-                    '${course['code']} • ${course['credits']} SKS',
+                    '${course.code} • ${course.credits} SKS',
                     style: TextStyle(
                       color: Colors.blueGrey.shade600,
                       fontSize: 12.5,
@@ -84,7 +91,7 @@ class CourseCard extends StatelessWidget {
                       borderRadius: BorderRadius.circular(20),
                     ),
                     child: Text(
-                      course['status'] as String,
+                      statusLabel,
                       style: TextStyle(
                         color: statusColor,
                         fontWeight: FontWeight.w600,
@@ -96,7 +103,7 @@ class CourseCard extends StatelessWidget {
               ),
               const SizedBox(height: 8),
               Text(
-                course['description'] as String,
+                course.description,
                 maxLines: 2,
                 overflow: TextOverflow.ellipsis,
                 style: TextStyle(
