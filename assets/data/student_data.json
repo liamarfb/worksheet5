@@ -1,0 +1,64 @@
+{
+  "student": {
+    "name": "Liam Arta Febrio",
+    "nim": "2415051087",
+    "kelas": "4 - PTI - IKI",
+    "prodi": "Pendidikan Teknik Informatika"
+  },
+  "courses": [
+    {
+      "code": "MOB01",
+      "title": "Git & GitHub",
+      "credits": 2,
+      "status": "done",
+      "category": "Workflow",
+      "lecturer": "Dr. Ir. I Ketut Resika Arthana, S.T., M.Kom",
+      "description": "Manajemen versi proyek Flutter menggunakan commit bertahap, branching, merge, dan kolaborasi repository GitHub."
+    },
+    {
+      "code": "MOB02",
+      "title": "Dart Fundamentals",
+      "credits": 3,
+      "status": "done",
+      "category": "Language",
+      "lecturer": "Dr. Ir. I Ketut Resika Arthana, S.T., M.Kom",
+      "description": "Fundamental bahasa Dart meliputi tipe data, collections, null safety, OOP, generic, Future, async/await, dan Stream."
+    },
+    {
+      "code": "MOB06",
+      "title": "State Management",
+      "credits": 3,
+      "status": "active",
+      "category": "Architecture",
+      "lecturer": "Dr. Ir. I Ketut Resika Arthana, S.T., M.Kom",
+      "description": "Pengelolaan shared state dengan ChangeNotifier, Provider, watch/read/Consumer, serta arsitektur Model-Service-Repository."
+    },
+    {
+      "code": "MOB04",
+      "title": "Responsive Layout",
+      "credits": 3,
+      "status": "done",
+      "category": "UI & Layout",
+      "lecturer": "Dr. Ir. I Ketut Resika Arthana, S.T., M.Kom",
+      "description": "Antarmuka Flutter adaptif menggunakan constraints, MediaQuery, LayoutBuilder, breakpoint, Expanded, Wrap, dan GridView."
+    },
+    {
+      "code": "MOB05",
+      "title": "Navigation & Routing",
+      "credits": 3,
+      "status": "done",
+      "category": "Navigation",
+      "lecturer": "Dr. Ir. I Ketut Resika Arthana, S.T., M.Kom",
+      "description": "Navigasi multi-screen dengan Navigator stack, passing/returning data, NavigationBar, dan NavigationRail adaptif."
+    },
+    {
+      "code": "MOB07",
+      "title": "REST API & Async Data",
+      "credits": 3,
+      "status": "planned",
+      "category": "Backend",
+      "lecturer": "Dr. Ir. I Ketut Resika Arthana, S.T., M.Kom",
+      "description": "Integrasi layanan HTTP/JSON eksternal secara asynchronous dengan loading, success, dan error state handling."
+    }
+  ]
+}

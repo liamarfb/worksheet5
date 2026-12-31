@@ -50,3 +50,4 @@ app.*.map.json
 # Laporan & bukti lokal
 *.docx
 screenshots/
+screenshots_ws6/
